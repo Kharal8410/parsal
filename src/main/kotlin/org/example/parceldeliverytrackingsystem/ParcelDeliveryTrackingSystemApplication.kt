@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class ParcelDeliveryTrackingSystemApplication
 
 fun main(args: Array<String>) {
-	runApplication<ParcelDeliveryTrackingSystemApplication>(*args)
+    runApplication<ParcelDeliveryTrackingSystemApplication>(*args)
 }

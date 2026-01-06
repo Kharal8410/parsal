@@ -1,0 +1,102 @@
+### =========================
+### Parcel Delivery API Tests
+### =========================
+
+
+### 1️⃣ Get all parcels
+GET http://localhost:8080/api/parcels
+Accept: application/json
+
+
+
+### 2️⃣ Get parcel by ID
+GET http://localhost:8080/api/parcels/1
+Accept: application/json
+
+
+
+### 3️⃣ Create a new parcel (CREATED notification)
+POST http://localhost:8080/api/parcels
+Content-Type: application/json
+
+{
+  "senderName": "Alice",
+  "receiverName": "Bob",
+  "parcelName": "Laptop",
+  "parcelDescription": "Dell XPS 13",
+  "status": "Registered"
+}
+
+
+
+### 4️⃣ Create another parcel
+POST http://localhost:8080/api/parcels
+Content-Type: application/json
+
+{
+  "senderName": "John",
+  "receiverName": "Emma",
+  "parcelName": "Mobile Phone",
+  "parcelDescription": "iPhone 15 Pro",
+  "status": "Registered"
+}
+
+
+
+### 5️⃣ Update parcel (UPDATED notification)
+PUT http://localhost:8080/api/parcels/1
+Content-Type: application/json
+
+{
+  "senderName": "Alice Updated",
+  "receiverName": "Bob Updated",
+  "parcelName": "Gaming Laptop",
+  "parcelDescription": "ASUS ROG with charger",
+  "status": "In Transit"
+}
+
+
+
+### 6️⃣ Update parcel to delivered
+PUT http://localhost:8080/api/parcels/1
+Content-Type: application/json
+
+{
+  "senderName": "Alice Updated",
+  "receiverName": "Bob Updated",
+  "parcelName": "Gaming Laptop",
+  "parcelDescription": "Delivered safely",
+  "status": "Delivered"
+}
+
+
+
+### 7️⃣ Delete a parcel (DELETED notification)
+DELETE http://localhost:8080/api/parcels/2
+
+
+
+### =========================
+### AUTH TESTS
+### =========================
+
+### 8️⃣ Register user
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user2@test.com",
+  "password": "1234",
+  "fullName": "Test User"
+}
+
+
+
+### 9️⃣ Login user
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user2@test.com",
+  "password": "1234"
+}
